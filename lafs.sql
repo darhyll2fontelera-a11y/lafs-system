@@ -25,14 +25,23 @@ DELIMITER $$
 --
 -- Procedures
 --
-CREATE DEFINER=`root`@`localhost` PROCEDURE `notify_all_students` (IN `p_actor` VARCHAR(100), IN `p_message` TEXT, IN `p_type` VARCHAR(50), IN `p_ref_id` INT)   BEGIN
+DELIMITER $$
+
+CREATE PROCEDURE notify_all_students (
+    IN p_actor VARCHAR(100),
+    IN p_message TEXT,
+    IN p_type VARCHAR(50),
+    IN p_ref_id INT
+)
+BEGIN
     INSERT INTO notifications (user_id, actor, message, type, ref_id)
     SELECT id, p_actor, p_message, p_type, p_ref_id
-    FROM   users
-    WHERE  role = 'student';
+    FROM users
+    WHERE role = 'student';
 END$$
 
 DELIMITER ;
+
 
 -- --------------------------------------------------------
 

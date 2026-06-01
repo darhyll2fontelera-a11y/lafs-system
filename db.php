@@ -1,10 +1,9 @@
 <?php
-// db.php — PDO connection (required by notif_helper.php and other files)
-$host   = "localhost";
-$dbname = "lafs";
-$user   = "root";
-$pass   = "";
-
+// db.php â€” PDO connection (required by notif_helper.php and other files)
+$host   = "sql107.infinityfree.com";
+$dbname = "if0_41908746_lafs";       
+$user   = "if0_41908746";            
+$pass   = "CBR12345678910";
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
